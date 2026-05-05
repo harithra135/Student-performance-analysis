@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Prediction &middot; EduPredictorX{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card border-0 shadow-sm overflow-hidden">
+            <div class="result-banner text-white p-4 p-md-5">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <p class="text-uppercase fw-semibold small mb-2 opacity-75">
+                            Predicted Math Score
+                        </p>
+                        <h1 class="display-2 fw-bold mb-0">{{ prediction }}</h1>
+                        <p class="mb-0 opacity-75">out of 100</p>
+                    </div>
+                    <div class="col-md-5 text-md-end mt-4 mt-md-0">
+                        <div class="d-inline-block bg-white bg-opacity-10 rounded-3 p-3">
+                            <div class="small opacity-75">Overall Average</div>
+                            <div class="fs-3 fw-bold">{{ overall_avg }}</div>
+                            <div class="small opacity-75">Math, Reading, Writing</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <h5 class="fw-semibold mb-3">Student Details</h5>
+                <div class="row g-3">
+                    {% for label, value in details.items() %}
+                        <div class="col-md-6">
+                            <div class="detail-card border rounded-3 p-3 h-100">
+                                <div class="text-muted small text-uppercase">{{ label }}</div>
+                                <div class="fw-semibold fs-6">{{ value }}</div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                        Back to Dashboard
+                    </a>
+                    <a href="{{ url_for('predict') }}" class="btn btn-brand fw-semibold">
+                        <i class="bi bi-arrow-repeat me-2"></i>Run Another Prediction
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
